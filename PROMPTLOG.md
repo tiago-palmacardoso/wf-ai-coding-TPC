@@ -30,16 +30,32 @@ Prompt:    «Hier ist meine Projektidee aus SPEC.md: … Stelle mir 5 kritische 
 Ergebnis:  5 Fragen erhalten: Speicherung, Navigation zwischen Karten, Bearbeiten/Löschen, leere Kartenliste, Zählung «gewusst».
 Korrektur: Erster Prompt war ohne Kontext und lieferte nur allgemeine Fragen. Danach SPEC.md ausgefüllt und den Prompt mit dem vollständigen SPEC-Text wiederholt. Die 5 Fragen beantwortet und in SPEC.md unter «Offene Fragen» eingetragen. Kategorien als Frage verworfen, weil nicht im Umfang von v0.
 
-### #2 · Zusammenfassung der bisherigen Entwicklung
+### #2 · Zusammenfassung der bisherigen Entwicklung Tag 2
 Ziel:      Lernfunke schrittweise zu einer Lernkarten-App ausbauen.
 Modus:     Copilot Chat / Agent in VS Code
 Prompt:    Serien und Karten verwalten, verschiedene Lernmodi ergänzen und Backups ermöglichen.
 Ergebnis:  Die App wurde mit HTML, CSS und Vanilla JavaScript umgesetzt. Serien und Karten können erstellt, bearbeitet und gelöscht werden. Karten unterstützen optionale Definitionen und Fotos. Daten und Lernfortschritt werden im localStorage gespeichert. Es gibt drei Lernmodi: Karteikarten, Antworten schreiben und umgekehrte Karten. Die Karten erscheinen zufällig; Fotos werden vor der Antwort gezeigt und schwierige Karten können wiederholt werden. Die Oberfläche bleibt auf Deutsch; ein Wechsel zwischen Deutsch und Italienisch wurde vorerst zurückgestellt. JSON-Backups lassen sich für das gesamte Archiv oder einzelne Serien exportieren und importieren. Importe werden geprüft; das Ersetzen des Archivs oder einer bestehenden Serie muss bestätigt werden. SPEC.md wurde ergänzt.
 Korrektur:  Die KI hat Syntax- und Browserprüfungen durchgeführt, auch für Lernmodi, Backups, ungültige Dateien und mobile Darstellung. Eigene Prüfung oder Änderungen: [hier selbst ergänzen].
 
-### #… · Tag 3
+### #3 · Tag 3
 Ziel:      Datenmodell prüfen
 Modus:     Ask
 Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
 Ergebnis:  KI weist auf fehlendes Beispiel für Lernserie und unklaren Typ von bild ("" vs. Base64-Data-URL) hin; bestätigt, dass Zähler und schwierige Karten berechnet werden.
 Korrektur: Beispiel für Lernserie inkl. Karten-Array und Kommentar zum Base64-Bildformat in SPEC.md ergänzt; optionale JSON-Version für v0 abgelehnt.
+
+### #4 · Tag 3
+Ziel:      Karten als «gewusst» / «noch nicht gewusst» markieren und Serienfortschritt unter Speicher-Key "lernkarten-serien" speichern
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane (noch nicht umsetzen) die User Story zum Bewerten von Karten und Anzeigen des Fortschritts gemäss SPEC.md und AGENTS.md.
+Ergebnis:  Bewertung (gewusst: true/false), Fortschrittsanzeige pro Serie und Speicherung unter lernkarten-serien funktionieren ohne Konsolenfehler.
+Korrektur: Diff geprüft (keine ungefragten Extras, SPEC.md und AGENTS.md eingehalten) → Keep.
+
+### #5 · Tag 3
+Ziel:      JSON-Import/-Export und vollständige Karten-Prüfung beim Laden aus localStorage ("lernkarten-serien") absichern
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane und prüfe Randfälle beim JSON-Import und Laden aus localStorage gemäss SPEC.md und AGENTS.md.
+Ergebnis:  ladeSerien() nutzt jetzt die vollständige Validierung (sindGueltigeSerien); beschädigte Daten im Speicher oder ungültige Backups werden abgefangen, ohne bestehende Serien zu überschreiben.
+Korrektur: Diff in app/script.js geprüft, keine ungefragten Extras, Konsole fehlerfrei → Keep.
+
+Mein Agent heute: Er hat beim Prüfen gegen SPEC.md und beim Absichern der Datenprüfung im localStorage geholfen. Eingreifen musste ich beim Einfordern eines reinen Plans vor der Umsetzung und bei der Randfall-Kontrolle. Für Tag 4 nehme ich mit: Immer erst planen lassen, Diff und Randfälle prüfen und klare Regeln in AGENTS.md nutzen.

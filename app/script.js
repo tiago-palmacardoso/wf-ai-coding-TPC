@@ -179,7 +179,8 @@ function starteSerienVerwaltung() {
     throw new Error("Elemente für die Serienverwaltung fehlen.");
   }
 
-  const speicherSchluessel = "lernfunke-serien";
+  const speicherSchluessel = "lernkarten-serien";
+  const alterSpeicherSchluessel = "lernfunke-serien";
   let serien = [];
   let bearbeiteteSerieId = null;
   let bearbeiteteKarteId = null;
@@ -201,25 +202,29 @@ function starteSerienVerwaltung() {
 
   function ladeSerien() {
     try {
-      const gespeicherteDaten = localStorage.getItem(speicherSchluessel);
+      let gespeicherteDaten = localStorage.getItem(speicherSchluessel);
+      let alteDatenMigrieren = false;
 
       if (gespeicherteDaten === null) {
-        return true;
+        const alteGespeicherteDaten = localStorage.getItem(alterSpeicherSchluessel);
+
+        if (alteGespeicherteDaten !== null) {
+          gespeicherteDaten = alteGespeicherteDaten;
+          alteDatenMigrieren = true;
+        } else {
+          return true;
+        }
       }
 
       const geladeneSerien = JSON.parse(gespeicherteDaten);
-      const datenSindGueltig =
-        Array.isArray(geladeneSerien) &&
-        geladeneSerien.every(
-          (serie) =>
-            serie &&
-            typeof serie.id === "string" &&
-            typeof serie.name === "string" &&
-            Array.isArray(serie.karten)
-        );
 
-      if (!datenSindGueltig) {
+      if (!sindGueltigeSerien(geladeneSerien)) {
         throw new Error("Die gespeicherten Serien haben ein ungültiges Format.");
+      }
+
+      if (alteDatenMigrieren) {
+        localStorage.setItem(speicherSchluessel, gespeicherteDaten);
+        localStorage.removeItem(alterSpeicherSchluessel);
       }
 
       serien = geladeneSerien;
@@ -385,6 +390,14 @@ function starteSerienVerwaltung() {
   }
 
   function importiereEinzelneSerie(serie) {
+    if (!speicherVerfuegbar) {
+      zeigeFehler(
+        serienFehler,
+        "Gespeicherte Serien konnten nicht geprüft werden. Zum Wiederherstellen importiere ein Archiv nach Bestätigung."
+      );
+      return;
+    }
+
     const vorhandeneSerie = serien.find((eintrag) => eintrag.id === serie.id);
 
     if (
@@ -445,6 +458,18 @@ function starteSerienVerwaltung() {
     );
   }
 
+  function berechneSerienFortschritt(serie) {
+    const kartenAnzahl = serie.karten.length;
+    const gewussteKarten = serie.karten.filter(
+      (karte) => karte && karte.gewusst === true
+    ).length;
+    const prozent = kartenAnzahl === 0
+      ? 0
+      : Math.round((gewussteKarten / kartenAnzahl) * 100);
+
+    return { kartenAnzahl, gewussteKarten, prozent };
+  }
+
   function zeigeSerien() {
     serienListe.replaceChildren();
     serienListe.hidden = serien.length === 0;
@@ -464,9 +489,8 @@ function starteSerienVerwaltung() {
       const fortschritt = document.createElement("div");
       fortschritt.className = "serien-fortschritt";
 
-      const kartenAnzahl = serie.karten.length;
-      const gewussteKarten = serie.karten.filter((karte) => karte && karte.gewusst === true).length;
-      const prozent = kartenAnzahl === 0 ? 0 : Math.round((gewussteKarten / kartenAnzahl) * 100);
+      const { kartenAnzahl, gewussteKarten, prozent } =
+        berechneSerienFortschritt(serie);
       const fortschrittText = document.createElement("span");
       fortschrittText.textContent =
         kartenAnzahl === 0
@@ -660,8 +684,14 @@ function starteSerienVerwaltung() {
     const karte = lernkartenImDurchgang[aktuelleLernkarteIndex];
     const istUmgekehrt = lernmodus === "umgekehrt";
     const istSchreibmodus = lernmodus === "schreiben";
+    const serie = serien.find((eintrag) => eintrag.id === lernserieId);
+    const serienFortschritt = serie
+      ? berechneSerienFortschritt(serie)
+      : { kartenAnzahl: 0, gewussteKarten: 0 };
+
     studiumFortschritt.textContent =
-      `Karte ${aktuelleLernkarteIndex + 1} von ${lernkartenImDurchgang.length}`;
+      `Karte ${aktuelleLernkarteIndex + 1} von ${lernkartenImDurchgang.length} · ` +
+      `${serienFortschritt.gewussteKarten} von ${serienFortschritt.kartenAnzahl} Karten gewusst`;
     studiumFrage.textContent = istUmgekehrt ? karte.antwort : karte.frage;
     studiumAntwort.textContent = istUmgekehrt ? karte.frage : karte.antwort;
     studiumDefinition.textContent = karte.definition || "";
@@ -715,6 +745,7 @@ function starteSerienVerwaltung() {
 
     serien = neueSerien;
     lernenFehler.hidden = true;
+    zeigeSerien();
 
     if (gewusst) {
       anzahlGewusst += 1;
