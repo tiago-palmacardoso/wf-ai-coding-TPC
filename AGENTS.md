@@ -31,4 +31,5 @@ eines Einsteigers.
 - Keine Personendaten, Passwörter oder Schlüssel in Code, Kommentaren oder Beispieldaten.
 
 ## Eigene Regeln (ab Tag 3)
-<!-- Ergänzen Sie hier Regeln für Ihr Projekt, z. B. Farben, Begriffe, Spielregeln. -->
+- Serien und Karten stehen nur im Array serien in script.js (Aufbau wie in SPEC.md) und werden unter dem festen Key "lernkarten-serien" im localStorage gespeichert.
+- Kein innerHTML für Eingaben der Nutzer:innen (Begriff, Antwort, Definition, Serienname); Texte ausschliesslich über textContent einfügen.
