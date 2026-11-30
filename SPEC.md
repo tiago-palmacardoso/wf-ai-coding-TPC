@@ -22,20 +22,21 @@ Für mich und meine Mitstudierenden, beim Lernen zu Hause oder unterwegs.
 - Als Nutzer:in möchte ich meine Karten behalten, wenn ich die Seite neu lade, damit ich nicht alles neu eingeben muss.
 - Als Nutzer:in möchte ich alle Serien oder eine einzelne Serie als JSON-Datei exportieren und später importieren können, damit ich meine Karten sichern und wiederherstellen kann.
 
+
 ## Datenmodell
 // Objekt: Lernserie · Zweck: Lernkarten nach Sprache und Thema ordnen
 {
-  id: "serie-...",
-  name: "Deutsch – Tiere",
+  id: "serie-1",
+  name: "Geografie – Schweiz",
   karten: []
 }
 
-// Objekt: Lernkarte · Zweck: Begriff und Antwort lernen
+// Objekt: Lernkarte · Zweck: Begriff und Antwort lernen (bild: "" oder Base64-Data-URL)
 {
-  id: "karte-...",
+  id: "karte-1",
   frage: "Was ist die Hauptstadt der Schweiz?",
   antwort: "Bern",
-  definition: "",
+  definition: "Bundesstadt der Schweiz",
   bild: "",
   gewusst: false
 }

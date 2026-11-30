@@ -36,3 +36,10 @@ Modus:     Copilot Chat / Agent in VS Code
 Prompt:    Serien und Karten verwalten, verschiedene Lernmodi ergänzen und Backups ermöglichen.
 Ergebnis:  Die App wurde mit HTML, CSS und Vanilla JavaScript umgesetzt. Serien und Karten können erstellt, bearbeitet und gelöscht werden. Karten unterstützen optionale Definitionen und Fotos. Daten und Lernfortschritt werden im localStorage gespeichert. Es gibt drei Lernmodi: Karteikarten, Antworten schreiben und umgekehrte Karten. Die Karten erscheinen zufällig; Fotos werden vor der Antwort gezeigt und schwierige Karten können wiederholt werden. Die Oberfläche bleibt auf Deutsch; ein Wechsel zwischen Deutsch und Italienisch wurde vorerst zurückgestellt. JSON-Backups lassen sich für das gesamte Archiv oder einzelne Serien exportieren und importieren. Importe werden geprüft; das Ersetzen des Archivs oder einer bestehenden Serie muss bestätigt werden. SPEC.md wurde ergänzt.
 Korrektur:  Die KI hat Syntax- und Browserprüfungen durchgeführt, auch für Lernmodi, Backups, ungültige Dateien und mobile Darstellung. Eigene Prüfung oder Änderungen: [hier selbst ergänzen].
+
+### #… · Tag 3
+Ziel:      Datenmodell prüfen
+Modus:     Ask
+Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
+Ergebnis:  KI weist auf fehlendes Beispiel für Lernserie und unklaren Typ von bild ("" vs. Base64-Data-URL) hin; bestätigt, dass Zähler und schwierige Karten berechnet werden.
+Korrektur: Beispiel für Lernserie inkl. Karten-Array und Kommentar zum Base64-Bildformat in SPEC.md ergänzt; optionale JSON-Version für v0 abgelehnt.
