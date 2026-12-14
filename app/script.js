@@ -611,6 +611,42 @@ function starteSerienVerwaltung() {
         zeigeLoeschDialog(serie);
       });
 
+      const fortschrittZuruecksetzenKnopf = document.createElement("button");
+      fortschrittZuruecksetzenKnopf.type = "button";
+      fortschrittZuruecksetzenKnopf.textContent = "Fortschritt zurücksetzen";
+      fortschrittZuruecksetzenKnopf.disabled =
+        !speicherVerfuegbar || kartenAnzahl === 0 || gewussteKarten === 0;
+      fortschrittZuruecksetzenKnopf.addEventListener("click", function () {
+        if (
+          kartenAnzahl === 0 ||
+          gewussteKarten === 0 ||
+          !window.confirm(`Möchtest du den Fortschritt von „${serie.name}“ zurücksetzen?`)
+        ) {
+          return;
+        }
+
+        const neueSerien = serien.map((eintrag) =>
+          eintrag.id === serie.id
+            ? {
+                ...eintrag,
+                karten: eintrag.karten.map((karte) => ({ ...karte, gewusst: false }))
+              }
+            : eintrag
+        );
+
+        if (!speichereSerien(neueSerien)) {
+          zeigeFehler(
+            serienFehler,
+            "Der Fortschritt konnte nicht zurückgesetzt werden. Bitte prüfe den Browserspeicher."
+          );
+          return;
+        }
+
+        serien = neueSerien;
+        zeigeSerien();
+        serienStatus.textContent = `Fortschritt von ${serie.name} zurückgesetzt.`;
+      });
+
       aktionen.append(
         kartenOeffnenKnopf,
         bearbeitenKnopf,
