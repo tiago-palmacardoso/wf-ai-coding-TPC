@@ -59,3 +59,30 @@ Ergebnis:  ladeSerien() nutzt jetzt die vollständige Validierung (sindGueltigeS
 Korrektur: Diff in app/script.js geprüft, keine ungefragten Extras, Konsole fehlerfrei → Keep.
 
 Mein Agent heute: Er hat beim Prüfen gegen SPEC.md und beim Absichern der Datenprüfung im localStorage geholfen. Eingreifen musste ich beim Einfordern eines reinen Plans vor der Umsetzung und bei der Randfall-Kontrolle. Für Tag 4 nehme ich mit: Immer erst planen lassen, Diff und Randfälle prüfen und klare Regeln in AGENTS.md nutzen.
+
+### #6 · Tag 4
+Ziel:      Neue User Story «Lernfortschritt einer Serie zurücksetzen» als GitHub Issue #1 spezifizieren und an den Cloud-Agenten delegieren
+Modus:     Cloud-Agent (GitHub Issue #1)
+Prompt:    Issue #1 mit Ziel, Kontext (SPEC.md, AGENTS.md), 6 prüfbaren Akzeptanzkriterien inkl. Randfall (0 Karten / 0 gewusst) und klaren Grenzen angelegt und Copilot zugewiesen.
+Ergebnis:  Cloud-Agent hat das Issue übernommen und auf einem eigenen Branch den Pull Request #2 erstellt.
+Korrektur: Kriterien vor dem Zuweisen anhand der Checkliste geschärft (Bestätigung per confirm, Randfall 0 Karten und keine fremden Pakete ergänzt).
+
+### #7 · Tag 4
+Ziel:      Pull Request #2 des Cloud-Agenten prüfen, testen und entscheiden
+Modus:     Cloud-Agent Review (GitHub PR #2 + lokaler Browser-Test)
+Prompt:    Diff in «Files changed» auf GitHub gelesen und den Branch lokal im Browser mit offener Konsole gegen alle Akzeptanzkriterien aus Issue #1 geprüft.
+Ergebnis:  Alle Kriterien erfüllt, keine ungefragten Extras, Konsole fehlerfrei -> Pull Request #2 gemergt und lokal auf main gepullt.
+Korrektur: Randfall mit 0 Karten / 0 gewussten Karten und Abbruch im confirm-Dialog manuell nachgetestet.
+
+### #8 · Tag 4
+Ziel:      Eigene Hilfsfunktion ohne KI schreiben und Testliste mit Randfällen durchführen
+Modus:     Ohne KI (Stufe 0)
+Prompt:    Ohne KI geschrieben: kleine Hilfsfunktion `erstelleId()` zur Erzeugung eindeutiger Karten- und Serien-IDs sowie vollständige Testliste (`TESTLISTE.md`) mit 4 Randfällen erstellt und im Browser (inkl. GitHub Pages) geprüft.
+Ergebnis:  Alle 9 Testfälle in `TESTLISTE.md` bestehen ohne Konsolenfehler.
+Korrektur: Testliste um den Randfall für deaktivierten Reset-Button bei 0 gewussten Karten erweitert.
+
+## Reflexion · Tag 4
+Mein KI-Einsatz: drei Erkenntnisse
+1. Am stärksten war die KI beim Strukturieren von wiederkehrendem Code, bei der Datenvalidierung und beim Umsetzen klar spezifizierter User Stories aus SPEC.md und Issues.
+2. Ohne Prüfen hätte ich ungefragte Extras, unvollständige Randfall-Prüfungen (z. B. beim Laden aus dem localStorage) oder fehlerhafte Schlüsselnamen übernommen. Gefunden habe ich es durch Plan-Prüfung, Diff-Lesen und gezieltes Testen mit offener Browser-Konsole.
+3. Nächstes Mal definiere ich das Datenmodell, die Akzeptanzkriterien und die Grenzen in AGENTS.md und Issues noch präziser, bevor ich delegiere, und teste Randfälle sofort mit einer Testliste.

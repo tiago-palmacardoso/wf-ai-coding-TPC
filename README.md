@@ -13,6 +13,10 @@ Sie bauen eine kleine Web-App mit HTML, CSS und JavaScript – unterstützt von 
 
 **Klappt lokal nicht?** Auf GitHub **Use this template → Open in a codespace** – VS Code im Browser, ohne Installation.
 
+## Live-App
+
+[Zur Lernkarten-App](https://tiago-palmacardoso.github.io/wf-ai-coding-TPC/app/)
+
 ## Hello-Agent-Check
 
 | # | Schritt | Was Sie tun |

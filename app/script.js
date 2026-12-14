@@ -563,6 +563,46 @@ function starteSerienVerwaltung() {
         }
       });
 
+      const fortschrittZuruecksetzenKnopf = document.createElement("button");
+      fortschrittZuruecksetzenKnopf.type = "button";
+      fortschrittZuruecksetzenKnopf.textContent = "Fortschritt zurücksetzen";
+      fortschrittZuruecksetzenKnopf.disabled =
+        gewussteKarten === 0 || kartenAnzahl === 0;
+      fortschrittZuruecksetzenKnopf.addEventListener("click", function () {
+        if (
+          !window.confirm(
+            `Soll der Fortschritt der Serie „${serie.name}“ zurückgesetzt werden?`
+          )
+        ) {
+          serienStatus.textContent = "Zurücksetzen abgebrochen.";
+          return;
+        }
+
+        const neueSerien = serien.map((eintrag) =>
+          eintrag.id === serie.id
+            ? {
+                ...eintrag,
+                karten: eintrag.karten.map((karte) => ({
+                  ...karte,
+                  gewusst: false
+                }))
+              }
+            : eintrag
+        );
+
+        if (!speichereSerien(neueSerien)) {
+          zeigeFehler(
+            serienFehler,
+            "Der Fortschritt konnte nicht gespeichert werden. Bitte prüfe den verfügbaren Browserspeicher."
+          );
+          return;
+        }
+
+        serien = neueSerien;
+        zeigeSerien();
+        serienStatus.textContent = `Fortschritt der Serie „${serie.name}“ zurückgesetzt.`;
+      });
+
       const loeschenKnopf = document.createElement("button");
       loeschenKnopf.type = "button";
       loeschenKnopf.textContent = "Löschen";
@@ -575,6 +615,7 @@ function starteSerienVerwaltung() {
         kartenOeffnenKnopf,
         bearbeitenKnopf,
         jsonExportierenKnopf,
+        fortschrittZuruecksetzenKnopf,
         loeschenKnopf
       );
       zeile.appendChild(aktionen);

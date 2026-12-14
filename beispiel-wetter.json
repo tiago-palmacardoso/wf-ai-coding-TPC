@@ -1,0 +1,26 @@
+{
+  "format": "lernfunke-serie",
+  "version": 1,
+  "serie": {
+    "id": "beispiel-wetter",
+    "name": "Wetter – Deutsch und Englisch",
+    "karten": [
+      {
+        "id": "wetter-sonne",
+        "frage": "die Sonne",
+        "antwort": "the sun",
+        "definition": "Der helle Stern, der die Erde mit Licht und Wärme versorgt.",
+        "bild": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAkCAYAAADPRbkKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAChSURBVFhH7c/BCcMwEERR1eJC00A6cwPuIw0o7G35yGYFRoNgDu9irGV++5y/vrPGD7txgJo0oF/tFv+9Iwvg4BG+GZEEcOgTvqXlARxYwRuZA2ZxXAVvZEsDOKyKd7KlAYHjKngjc8AsjqvgjWx5QODAJ3xLkoDAoSN8MyILCBw8Oz5IA97gADUHqDlAzQFq+wcc36PvzAFqDlBzgJoD1P7BqyRGNQ+EXwAAAABJRU5ErkJggg==",
+        "gewusst": false
+      },
+      {
+        "id": "wetter-regen",
+        "frage": "der Regen",
+        "antwort": "the rain",
+        "definition": "Wasser, das aus Wolken auf die Erde fällt.",
+        "bild": "",
+        "gewusst": false
+      }
+    ]
+  }
+}
